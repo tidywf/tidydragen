@@ -116,6 +116,7 @@ DragenTool <- R6::R6Class(
       if (nrow(files) == 0) {
         return(files)
       }
+      files <- private$prefer_results(files)
       # region must be followed by a known coverage subtype so non-coverage files
       # never match.
       region_re <- paste0(
@@ -143,6 +144,16 @@ DragenTool <- R6::R6Class(
         vapply(files[["bname"]], suffix_for, character(1))
       )
       files
+    },
+    # ctTSO writes some outputs (e.g. tmb.trace, microsat) under both Results/
+    # and Logs_Intermediates/: when a basename has a Results/ copy, drop the
+    # others. Same-basename files with no Results/ copy (cttso replay/time) are
+    # all kept.
+    prefer_results = function(files) {
+      files |>
+        dplyr::mutate(.in_results = grepl("/Results/", .data$path)) |>
+        dplyr::filter(.data$.in_results | !any(.data$.in_results), .by = "bname") |>
+        dplyr::select(-".in_results")
     },
     # Read a DRAGEN metrics file (section,rg,variable,count[,pct]) into a long
     # tibble. `count` kept character (time strings, >32-bit counts); `pct` numeric.

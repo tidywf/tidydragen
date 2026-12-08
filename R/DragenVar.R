@@ -48,9 +48,26 @@
 #' expect_equal(cnvB$sex_genotyper_confidence, 0.475)
 #' expect_false("purity_tumor" %in% names(cnvB))
 #' # tmb (4-col, no pct)
-#' tmb <- nemo::read_parquet_grep(odir, lf, "sampleA_dragenvar_tmb")
+#' tmb <- nemo::read_parquet_grep(odir, lf, "sampleA_dragenvar_tmb\\.parquet")
 #' expect_equal(tmb$tmb, 3.46)
 #' expect_equal(tmb$vars_tot_input, 12004)
+#' # tmbtrace: per-variant TMB trace (27 columns; somatic WGS + cttso)
+#' tt <- nemo::read_parquet_grep(odir, lf, "sampleA_dragenvar_tmbtrace")
+#' expect_equal(tt$gene[1], "TNFRSF14")
+#' expect_equal(tt$consequence[1], "missense_variant")
+#' # tmbmsaf: leading max_somatic_af + variant columns (MSAF enabled, e.g. cttso)
+#' tm <- nemo::read_parquet_grep(odir, lf, "sampleA_dragenvar_tmbmsaf")
+#' expect_equal(tm$gene[1], "TP53")
+#' # cttso: a Logs_Intermediates/ duplicate of a Results/ file is dropped
+#' cdir <- file.path(tempfile(), c("Results/S1", "Logs_Intermediates/Tmb/S1"))
+#' for (d in cdir) {
+#'   dir.create(d, recursive = TRUE)
+#'   file.copy(file.path(indir, "sampleA.tmb.trace.tsv"), d)
+#' }
+#' cfiles <- cls$new(dirname(dirname(cdir[1])))$list_files()
+#' cfiles <- cfiles[cfiles$parser == "tmbtrace", ]
+#' expect_equal(nrow(cfiles), 1L)
+#' expect_match(cfiles$path, "/Results/")
 #' # ploidy: split into `ploidymain` (sample scalars) + `ploidyratio` (per-chrom, long)
 #' plo <- nemo::read_parquet_grep(odir, lf, "sampleA_dragenvar_ploidymain")
 #' expect_equal(plo$ploidy_est, "XX")
