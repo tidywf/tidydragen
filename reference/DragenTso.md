@@ -149,6 +149,4 @@ obj$run(output_dir = odir, format = "parquet", input_id = "run1")
 #>  [9] "sampleA_dragentso_sarsw.parquet"        
 #> [10] "sampleA_dragentso_sarswds.parquet"      
 #> [11] "sampleA_dragentso_smallvariants.parquet"
-#> [12] "sampleA_dragentso_tmbmsaf.parquet"      
-#> [13] "sampleA_dragentso_tmbtrace.parquet"     
 ```

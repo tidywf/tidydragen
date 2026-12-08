@@ -1,6 +1,14 @@
 # NEWS
 
-## dev
+## v0.1.3 (2026-12-09)
+
+- dragenvar: `tmbtrace` and `tmbmsaf` moved from dragentso. Both are
+  DRAGEN TMB module outputs (`*.tmb.trace.tsv` also appears in somatic
+  WGS runs; `*.tmb.msaf.csv` whenever MSAF is enabled). Outputs renamed
+  `<id>_dragentso_tmb{trace,msaf}` -\> `<id>_dragenvar_tmb{trace,msaf}`.
+- DragenTool: `refine_files()` keeps the ctTSO `Results/` copy over a
+  same-basename `Logs_Intermediates/` duplicate (`tmbtrace`,
+  `microsat`).
 
 ## v0.1.2 (2026-11-10)
 

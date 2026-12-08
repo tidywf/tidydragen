@@ -67,8 +67,6 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> ├── dragentso
 #> │   ├── sampleA.exon_cov_report.tsv
 #> │   ├── sampleA.gene_cov_report.tsv
-#> │   ├── sampleA.tmb.msaf.csv
-#> │   ├── sampleA.tmb.trace.tsv
 #> │   ├── sampleA_CombinedVariantOutput.tsv
 #> │   ├── sampleA_Fusions.csv
 #> │   └── sampleA_SampleAnalysisResults.json
@@ -83,6 +81,8 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> │   ├── sampleA.ploidy_estimation_metrics.csv
 #> │   ├── sampleA.sv_metrics.csv
 #> │   ├── sampleA.tmb.metrics.csv
+#> │   ├── sampleA.tmb.msaf.csv
+#> │   ├── sampleA.tmb.trace.tsv
 #> │   ├── sampleA.vc_hethom_ratio_metrics.csv
 #> │   ├── sampleA.vc_metrics.csv
 #> │   ├── sampleB.cnv_metrics.csv
@@ -223,7 +223,7 @@ read_parquet(file.path(outdir_d, "metadata.parquet")) |> str()
 #>  $ input_dirs  : list<character> [1:1] 
 #>   ..$ : chr "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidydragen/extdata"
 #>   ..@ ptype: chr(0) 
-#>  $ output_dir  : chr "/tmp/RtmpPh402m/qs_dragen"
+#>  $ output_dir  : chr "/tmp/Rtmpm2aYGt/qs_dragen"
 #>  $ pkg_versions: list<
 #>   tbl_df<
 #>     name   : character
@@ -232,7 +232,7 @@ read_parquet(file.path(outdir_d, "metadata.parquet")) |> str()
 #> > [1:1] 
 #>   ..$ : tibble [2 × 2] (S3: tbl_df/tbl/data.frame)
 #>   .. ..$ name   : chr [1:2] "nemo" "tidydragen"
-#>   .. ..$ version: chr [1:2] "0.2.0.9000" "0.1.2"
+#>   .. ..$ version: chr [1:2] "0.2.0.9000" "0.1.3"
 #>   ..@ ptype: tibble [0 × 2] (S3: tbl_df/tbl/data.frame)
 #>   .. ..$ name   : chr(0) 
 #>   .. ..$ version: chr(0) 
