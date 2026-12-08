@@ -196,10 +196,6 @@ dir_tree(indir_d)
 │   ├── sampleA.exon_cov_report.tsv.dvc
 │   ├── sampleA.gene_cov_report.tsv
 │   ├── sampleA.gene_cov_report.tsv.dvc
-│   ├── sampleA.tmb.msaf.csv
-│   ├── sampleA.tmb.msaf.csv.dvc
-│   ├── sampleA.tmb.trace.tsv
-│   ├── sampleA.tmb.trace.tsv.dvc
 │   ├── sampleA_CombinedVariantOutput.tsv
 │   ├── sampleA_CombinedVariantOutput.tsv.dvc
 │   ├── sampleA_Fusions.csv
@@ -227,6 +223,10 @@ dir_tree(indir_d)
 │   ├── sampleA.sv_metrics.csv.dvc
 │   ├── sampleA.tmb.metrics.csv
 │   ├── sampleA.tmb.metrics.csv.dvc
+│   ├── sampleA.tmb.msaf.csv
+│   ├── sampleA.tmb.msaf.csv.dvc
+│   ├── sampleA.tmb.trace.tsv
+│   ├── sampleA.tmb.trace.tsv.dvc
 │   ├── sampleA.vc_hethom_ratio_metrics.csv
 │   ├── sampleA.vc_hethom_ratio_metrics.csv.dvc
 │   ├── sampleA.vc_metrics.csv
@@ -299,7 +299,7 @@ From GitHub:
 ``` r
 install.packages("remotes")
 remotes::install_github("tidywf/tidydragen") # latest main commit
-remotes::install_github("tidywf/tidydragen@v0.1.2") # specific version
+remotes::install_github("tidywf/tidydragen@v0.1.3") # specific version
 ```
 
 - conda: <https://anaconda.org/tidywf/r-tidydragen>
@@ -317,7 +317,7 @@ export PATH="${td_cli}:${PATH}"
 ```
 
     $ tidydragen.R --version
-    tidydragen 0.1.2
+    tidydragen 0.1.3
 
     #-----------------------------------#
     $ tidydragen.R --help
