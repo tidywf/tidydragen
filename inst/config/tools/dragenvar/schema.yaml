@@ -376,6 +376,293 @@ tables:
         type: 'float'
         description: 'non-synonymous TMB'
         versions: ['latest']
+  tmbtrace:
+    description: 'DRAGEN TMB per-variant trace (somatic WGS and cttso).'
+    pattern: "\\.tmb\\.trace\\.tsv$"
+    glob: ["*.tmb.trace.tsv"]
+    ftype: 'tsv'
+    columns:
+      - raw: 'Chromosome'
+        tidy: 'chrom'
+        type: 'char'
+        description: 'chromosome'
+        versions: ['latest']
+      - raw: 'Position'
+        tidy: 'pos'
+        type: 'float'
+        description: 'genomic position'
+        versions: ['latest']
+      - raw: 'RefCall'
+        tidy: 'ref'
+        type: 'char'
+        description: 'reference allele'
+        versions: ['latest']
+      - raw: 'AltCall'
+        tidy: 'alt'
+        type: 'char'
+        description: 'alternative allele'
+        versions: ['latest']
+      - raw: 'VAF'
+        tidy: 'vaf'
+        type: 'float'
+        description: 'variant allele frequency'
+        versions: ['latest']
+      - raw: 'Depth'
+        tidy: 'dp'
+        type: 'float'
+        description: 'read depth'
+        versions: ['latest']
+      - raw: 'CytoBand'
+        tidy: 'cytoband'
+        type: 'char'
+        description: 'cytoband'
+        versions: ['latest']
+      - raw: 'GeneName'
+        tidy: 'gene'
+        type: 'char'
+        description: 'gene symbol'
+        versions: ['latest']
+      - raw: 'VariantType'
+        tidy: 'variant_type'
+        type: 'char'
+        description: 'variant type (SNV/indel)'
+        versions: ['latest']
+      - raw: 'CosmicIDs'
+        tidy: 'cosmic_ids'
+        type: 'char'
+        description: 'COSMIC IDs'
+        versions: ['latest']
+      - raw: 'MaxCosmicCount'
+        tidy: 'max_cosmic_count'
+        type: 'float'
+        description: 'max COSMIC sample count'
+        versions: ['latest']
+      - raw: 'ClinVarIDs'
+        tidy: 'clinvar_ids'
+        type: 'char'
+        description: 'ClinVar IDs'
+        versions: ['latest']
+      - raw: 'ClinVarSignificance'
+        tidy: 'clinvar_significance'
+        type: 'char'
+        description: 'ClinVar clinical significance'
+        versions: ['latest']
+      - raw: 'AlleleCountsGnomadExome'
+        tidy: 'ac_gnomad_exome'
+        type: 'float'
+        description: 'gnomAD exome allele count'
+        versions: ['latest']
+      - raw: 'AlleleCountsGnomadGenome'
+        tidy: 'ac_gnomad_genome'
+        type: 'float'
+        description: 'gnomAD genome allele count'
+        versions: ['latest']
+      - raw: 'AlleleCounts1000Genomes'
+        tidy: 'ac_1000g'
+        type: 'float'
+        description: '1000 Genomes allele count'
+        versions: ['latest']
+      - raw: 'MaxDatabaseAlleleCounts'
+        tidy: 'max_db_ac'
+        type: 'float'
+        description: 'max database allele count'
+        versions: ['latest']
+      - raw: 'GermlineFilterDatabase'
+        tidy: 'germline_filter_db'
+        type: 'char'
+        description: 'germline filter by database'
+        versions: ['latest']
+      - raw: 'GermlineFilterProxi'
+        tidy: 'germline_filter_proxi'
+        type: 'char'
+        description: 'germline filter by proximity'
+        versions: ['latest']
+      - raw: 'Nonsynonymous'
+        tidy: 'nonsynonymous'
+        type: 'char'
+        description: 'is nonsynonymous'
+        versions: ['latest']
+      - raw: 'withinValidTmbRegion'
+        tidy: 'within_valid_tmb_region'
+        type: 'char'
+        description: 'within the valid TMB region'
+        versions: ['latest']
+      - raw: 'IncludedInTMBNumerator'
+        tidy: 'included_in_tmb_numerator'
+        type: 'char'
+        description: 'counted in the TMB numerator'
+        versions: ['latest']
+      - raw: 'Status'
+        tidy: 'status'
+        type: 'char'
+        description: 'somatic/germline status'
+        versions: ['latest']
+      - raw: 'ProteinChange'
+        tidy: 'protein_change'
+        type: 'char'
+        description: 'protein change (p.)'
+        versions: ['latest']
+      - raw: 'CDSChange'
+        tidy: 'cds_change'
+        type: 'char'
+        description: 'coding change (c.)'
+        versions: ['latest']
+      - raw: 'Exons'
+        tidy: 'exons'
+        type: 'char'
+        description: 'affected exon(s)'
+        versions: ['latest']
+      - raw: 'Consequence'
+        tidy: 'consequence'
+        type: 'char'
+        description: 'variant consequence'
+        versions: ['latest']
+  tmbmsaf:
+    description: 'DRAGEN TMB per-variant maximum somatic allele frequency (MSAF; when enabled, e.g. cttso).'
+    pattern: "\\.tmb\\.msaf\\.csv$"
+    glob: ["*.tmb.msaf.csv"]
+    ftype: 'csv'
+    columns:
+      - raw: 'MaxSomaticAF'
+        tidy: 'max_somatic_af'
+        type: 'float'
+        description: 'maximum somatic allele frequency across the considered variants'
+        versions: ['latest']
+      - raw: 'Chromosome'
+        tidy: 'chrom'
+        type: 'char'
+        description: 'chromosome'
+        versions: ['latest']
+      - raw: 'Position'
+        tidy: 'pos'
+        type: 'float'
+        description: 'genomic position'
+        versions: ['latest']
+      - raw: 'RefCall'
+        tidy: 'ref'
+        type: 'char'
+        description: 'reference allele'
+        versions: ['latest']
+      - raw: 'AltCall'
+        tidy: 'alt'
+        type: 'char'
+        description: 'alternative allele'
+        versions: ['latest']
+      - raw: 'VAF'
+        tidy: 'vaf'
+        type: 'float'
+        description: 'variant allele frequency'
+        versions: ['latest']
+      - raw: 'Depth'
+        tidy: 'dp'
+        type: 'float'
+        description: 'read depth'
+        versions: ['latest']
+      - raw: 'CytoBand'
+        tidy: 'cytoband'
+        type: 'char'
+        description: 'cytoband'
+        versions: ['latest']
+      - raw: 'GeneName'
+        tidy: 'gene'
+        type: 'char'
+        description: 'gene symbol'
+        versions: ['latest']
+      - raw: 'VariantType'
+        tidy: 'variant_type'
+        type: 'char'
+        description: 'variant type (SNV/indel)'
+        versions: ['latest']
+      - raw: 'CosmicIDs'
+        tidy: 'cosmic_ids'
+        type: 'char'
+        description: 'COSMIC IDs'
+        versions: ['latest']
+      - raw: 'MaxCosmicCount'
+        tidy: 'max_cosmic_count'
+        type: 'float'
+        description: 'max COSMIC sample count'
+        versions: ['latest']
+      - raw: 'ClinVarIDs'
+        tidy: 'clinvar_ids'
+        type: 'char'
+        description: 'ClinVar IDs'
+        versions: ['latest']
+      - raw: 'ClinVarSignificance'
+        tidy: 'clinvar_significance'
+        type: 'char'
+        description: 'ClinVar clinical significance'
+        versions: ['latest']
+      - raw: 'AlleleCountsGnomadExome'
+        tidy: 'ac_gnomad_exome'
+        type: 'float'
+        description: 'gnomAD exome allele count'
+        versions: ['latest']
+      - raw: 'AlleleCountsGnomadGenome'
+        tidy: 'ac_gnomad_genome'
+        type: 'float'
+        description: 'gnomAD genome allele count'
+        versions: ['latest']
+      - raw: 'AlleleCounts1000Genomes'
+        tidy: 'ac_1000g'
+        type: 'float'
+        description: '1000 Genomes allele count'
+        versions: ['latest']
+      - raw: 'MaxDatabaseAlleleCounts'
+        tidy: 'max_db_ac'
+        type: 'float'
+        description: 'max database allele count'
+        versions: ['latest']
+      - raw: 'GermlineFilterDatabase'
+        tidy: 'germline_filter_db'
+        type: 'char'
+        description: 'germline filter by database'
+        versions: ['latest']
+      - raw: 'GermlineFilterProxi'
+        tidy: 'germline_filter_proxi'
+        type: 'char'
+        description: 'germline filter by proximity'
+        versions: ['latest']
+      - raw: 'Nonsynonymous'
+        tidy: 'nonsynonymous'
+        type: 'char'
+        description: 'is nonsynonymous'
+        versions: ['latest']
+      - raw: 'withinValidTmbRegion'
+        tidy: 'within_valid_tmb_region'
+        type: 'char'
+        description: 'within the valid TMB region'
+        versions: ['latest']
+      - raw: 'IncludedInTMBNumerator'
+        tidy: 'included_in_tmb_numerator'
+        type: 'char'
+        description: 'counted in the TMB numerator'
+        versions: ['latest']
+      - raw: 'Status'
+        tidy: 'status'
+        type: 'char'
+        description: 'somatic/germline status'
+        versions: ['latest']
+      - raw: 'ProteinChange'
+        tidy: 'protein_change'
+        type: 'char'
+        description: 'protein change (p.)'
+        versions: ['latest']
+      - raw: 'CDSChange'
+        tidy: 'cds_change'
+        type: 'char'
+        description: 'coding change (c.)'
+        versions: ['latest']
+      - raw: 'Exons'
+        tidy: 'exons'
+        type: 'char'
+        description: 'affected exon(s)'
+        versions: ['latest']
+      - raw: 'Consequence'
+        tidy: 'consequence'
+        type: 'char'
+        description: 'variant consequence'
+        versions: ['latest']
   ploidy:
     description: 'DRAGEN ploidy estimation metrics CSV: sample-level metrics plus per-chromosome ratios.'
     pattern: "\\.ploidy_estimation_metrics\\.csv$"
@@ -734,7 +1021,7 @@ tables:
         description: 'percent QC region callability, region 2 (targeted)'
         versions: ['latest']
   contamination:
-    description: 'DRAGEN cross-sample contamination summary (cttso).'
+    description: 'DRAGEN cross-sample contamination summary.'
     pattern: "\\.contamination\\.json$"
     glob: ["*.contamination.json"]
     ftype: 'json'

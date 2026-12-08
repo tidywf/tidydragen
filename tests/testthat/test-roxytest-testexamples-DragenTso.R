@@ -2,7 +2,7 @@
 
 # File R/DragenTso.R: @testexamples
 
-test_that("Function DragenTso() @ L82", {
+test_that("Function DragenTso() @ L75", {
   
   cls <- DragenTso; tool <- "dragentso"
   indir <- system.file("extdata", tool, package = "tidydragen")
@@ -21,13 +21,6 @@ test_that("Function DragenTso() @ L82", {
   fu <- nemo::read_parquet_grep(odir, lf, "sampleA_dragentso_fusions")
   expect_equal(fu$gene1[1], "EML4")
   expect_equal(fu$vaf[1], 0.00682348716107)
-  # tmbtrace: 27 v2 columns
-  tt <- nemo::read_parquet_grep(odir, lf, "sampleA_dragentso_tmbtrace")
-  expect_equal(tt$gene[1], "TNFRSF14")
-  expect_equal(tt$consequence[1], "missense_variant")
-  # tmbmsaf: leading max_somatic_af + variant columns
-  tm <- nemo::read_parquet_grep(odir, lf, "sampleA_dragentso_tmbmsaf")
-  expect_equal(tm$gene[1], "TP53")
   # exoncov / genecov
   ec <- nemo::read_parquet_grep(odir, lf, "sampleA_dragentso_exoncov")
   expect_equal(ec$mean[1], 3004.16)
