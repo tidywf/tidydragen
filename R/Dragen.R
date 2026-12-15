@@ -36,7 +36,6 @@ DRAGEN_S3SYNC_EXCLUDE <- c(
 #' expect_true(any(grepl("_dragenrna_", lf)))
 #' expect_true(any(grepl("_dragentso_", lf)))
 #' expect_true(any(grepl("dragenbcl_", lf)))
-#' expect_true(any(grepl("_interop_", lf)))
 #' # a metadata file is written alongside the tidy outputs
 #' expect_true(file.exists(file.path(odir, "metadata.parquet")))
 #' # spot-check one output round-trips
@@ -52,7 +51,7 @@ DRAGEN_S3SYNC_EXCLUDE <- c(
 #' expect_true(all(utils::head(pats$inex[-1], -nex) == "in"))
 #' expect_true(all(utils::tail(pats$inex, nex) == "ex"))
 #' expect_equal(utils::tail(pats$pat, nex), DRAGEN_S3SYNC_EXCLUDE)
-#' @include DragenMap.R DragenFqc.R DragenCov.R DragenVar.R DragenRna.R DragenTso.R DragenBcl.R Interop.R
+#' @include DragenMap.R DragenFqc.R DragenCov.R DragenVar.R DragenRna.R DragenTso.R DragenBcl.R
 #' @export
 Dragen <- R6::R6Class(
   "Dragen",
@@ -78,8 +77,7 @@ Dragen <- R6::R6Class(
 
 #' DRAGEN Tools Supported
 #'
-#' List of all tools the [Dragen] workflow runs: the DRAGEN pipeline tools plus
-#' [Interop].
+#' List of all tools the [Dragen] workflow runs.
 #'
 #' @export
 DRAGEN_TOOLS <- list(
@@ -89,8 +87,7 @@ DRAGEN_TOOLS <- list(
   dragenvar = DragenVar,
   dragenrna = DragenRna,
   dragentso = DragenTso,
-  dragenbcl = DragenBcl,
-  interop = Interop
+  dragenbcl = DragenBcl
 )
 
 #' DRAGEN Tool Colours
@@ -106,6 +103,5 @@ DRAGEN_TOOL_COLOURS <- c(
   dragenvar = "#ef4444", # red
   dragenrna = "#8b5cf6", # violet
   dragentso = "#f59e0b", # amber
-  dragenbcl = "#65a30d", # lime
-  interop = "#4f46e5" # indigo
+  dragenbcl = "#65a30d" # lime
 )

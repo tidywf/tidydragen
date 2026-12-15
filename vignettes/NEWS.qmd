@@ -21,6 +21,11 @@ child1 <- system.file(
 #| label: child-news
 ```
 
+## v0.1.4 (2026-12-15)
+
+- `Interop` (Illumina InterOp run QC) moved to tidygpg as `InteropTool` since it
+  was never a DRAGEN output.
+
 ## v0.1.3 (2026-12-09)
 
 - dragenvar: `tmbtrace` and `tmbmsaf` moved from dragentso. Both are DRAGEN TMB

@@ -5,7 +5,7 @@
 \alias{DRAGEN_TOOL_COLOURS}
 \title{DRAGEN Tool Colours}
 \format{
-An object of class \code{character} of length 8.
+An object of class \code{character} of length 7.
 }
 \usage{
 DRAGEN_TOOL_COLOURS

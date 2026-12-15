@@ -5,13 +5,12 @@
 \alias{DRAGEN_TOOLS}
 \title{DRAGEN Tools Supported}
 \format{
-An object of class \code{list} of length 8.
+An object of class \code{list} of length 7.
 }
 \usage{
 DRAGEN_TOOLS
 }
 \description{
-List of all tools the \link{Dragen} workflow runs: the DRAGEN pipeline tools plus
-\link{Interop}.
+List of all tools the \link{Dragen} workflow runs.
 }
 \keyword{datasets}
