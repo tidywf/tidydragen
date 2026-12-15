@@ -2,7 +2,7 @@
 
 # File R/Dragen.R: @testexamples
 
-test_that("Function Dragen() @ L57", {
+test_that("Function Dragen() @ L56", {
   
   indir <- system.file("extdata", package = "tidydragen")
   odir <- tempdir()
@@ -18,7 +18,6 @@ test_that("Function Dragen() @ L57", {
   expect_true(any(grepl("_dragenrna_", lf)))
   expect_true(any(grepl("_dragentso_", lf)))
   expect_true(any(grepl("dragenbcl_", lf)))
-  expect_true(any(grepl("_interop_", lf)))
   # a metadata file is written alongside the tidy outputs
   expect_true(file.exists(file.path(odir, "metadata.parquet")))
   # spot-check one output round-trips

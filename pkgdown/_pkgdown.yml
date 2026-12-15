@@ -54,7 +54,6 @@ reference:
       - DragenRna
       - DragenTso
       - DragenBcl
-      - Interop
   - title: "Workflows"
     contents:
       - Dragen

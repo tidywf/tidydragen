@@ -2,7 +2,8 @@
 
 Derived from `nemo` (base R6) + `tidywigits` (reference child pkg). Covers 4
 pipelines: DNA tumor-normal (somatic), DNA germline-only, RNA tumor-only, and
-ctTSO500 (`cttso`); plus run-level BCLConvert and Illumina InterOp QC.
+ctTSO500 (`cttso`); plus run-level BCLConvert QC. Illumina InterOp moved to
+tidygpg (2026-12-15; its notes now in `tidygpg/.claude/interop.md`).
 
 This is a design/status doc: the durable *why* behind the architecture. The
 authoritative tool/table catalogue lives in `.claude/CLAUDE.md` --- do not
@@ -10,9 +11,8 @@ duplicate it here.
 
 ## Status
 
-Build functionally complete: **8 tools** (`DragenMap`, `DragenFqc`, `DragenCov`,
-`DragenVar`, `DragenRna`, `DragenTso`, `DragenBcl`, `Interop`). All roxytests
-pass.
+Build functionally complete: **7 tools** (`DragenMap`, `DragenFqc`, `DragenCov`,
+`DragenVar`, `DragenRna`, `DragenTso`, `DragenBcl`). All roxytests pass.
 
 | Phase                    | Status                 | Notes                                                                                                                                                                          |
 | ------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -20,8 +20,6 @@ pass.
 | 6 Tier 1+2: cttso        | done                   | region-enum fix, new M tables (`trimmer`/`umi`/`gc`/`gvcf`), flat JSON `contamination`, `DragenTso` (6 file tables + SAR fan-out: `sarmain` + 6 siblings)                      |
 | 6 Tier 3: `cnv.vcf` etc. | resolved, out of scope | see Scope decisions below                                                                                                                                                      |
 | BCLConvert (`DragenBcl`) | done                   | see below                                                                                                                                                                      |
-| InterOp (`Interop`)      | done                   | see below                                                                                                                                                                      |
-| InterOp Q-score plots    | todo, blocked          | see InterOp TODO below                                                                                                                                                         |
 | `replay.json` provenance | done                   | on `DragenMap`, see below                                                                                                                                                      |
 
 ## Scope decisions (locked)
@@ -31,7 +29,6 @@ pass.
 | `cnv.vcf`, `hard-filtered.vcf.gz`                                     | out of tidydragen entirely | handled by a separate VCF pipeline elsewhere, not this repo                                                                                                 |
 | `SmallVariants_Annotated.json.gz`, `TMB_Annotated.json.gz`            | dropped                    | variant data covered by that VCF pipeline; no dracarys port source anyway                                                                                   |
 | `events.csv`, `MetricsOutput.tsv` (incl. cttso `*_MetricsOutput.tsv`) | permanently skipped        | dracarys: "terribly inconsistent for programmatic parsing"; reconstruct any needed metric from the metrics files + SAR JSON + CombinedVariantOutput instead |
-| `imaging_plot.png` (InterOp)                                          | out of scope               | plot image, not data                                                                                                                                        |
 
 ## Architectural decisions (locked)
 
@@ -121,55 +118,6 @@ and `RunInfo.xml`, every column it reads we capture.
 | Optional `Sample_Name`/`Sample_Project` cols (future BCL option)      | not yet in schema --- same future-version fix                                                                                      |
 | MultiQC excludes+recomputes `Undetermined`; we keep raw rows          | no change --- correct for a warehouse, filter/aggregate downstream                                                                 |
 | Derived metrics (depth, percent_*) all recomputable from emitted cols | not a parser gap                                                                                                                   |
-
-## InterOp (`Interop`)
-
-Two summary files per run (from the `interop` toolchain's `summary`/
-`index-summary` apps over `InterOp/*.bin` --- tidydragen never decodes the
-binaries) + `imaging_table.csv[.gz]`.
-
-- Genuinely not a DRAGEN output → plain `Interop` on `Tool` (none of
-  `DragenTool`'s metrics machinery applies). `Dragen` orchestrates it purely for
-  co-location convenience.
-- `imaging_table`: 49 real data columns but 36 header tokens --- grouped columns
-  (e.g. `"P90<RED;GREEN>"`) print one label for N un-labelled data columns that
-  follow positionally (verified against real data). Parser bypasses the header
-  (`skip = 3`), reads 49 positional character columns.
-- Many cells are `"mean +/- sd"` or `"a / b"` → split into paired columns;
-  `"nan"`/`"-"` → NA (R's `as.numeric("nan")` gives `NaN` not `NA`, handled
-  explicitly). Non-PhiX-spiked (index) reads have `nan` phasing/error columns ---
-  expected, not a parse gap.
-- `RunInfo.xml` turned out not needed --- the two summary files carry
-  everything.
-- Fixtures deliberately include two `imaging_table` copies (one gz, one plain)
-  to exercise nemo's generic same-basename collision handling.
-
-### TODO: Q-score plot data
-
-BaseSpace run charts Q-Score Distribution and Q-Score Heatmap (also the Median
-Q-Score metric in Data by Cycle) can't be built from current outputs:
-`imaging_table` only has `%>= Q20`/`%>= Q30`, and BCLConvert `Reports/` has no
-per-cycle quality data. They need the Q-score data held in `InterOp/*.bin`.
-
-Blocked on local bin files (`InterOp/` + `RunInfo.xml` + `RunParameters.xml`)
-for a real run; `nogit/interop/` only holds derived CSVs.
-
-- [ ] Run `interop_plot_qscore_histogram`/`interop_plot_qscore_heatmap` on one
-  run via `ghcr.io/umccr/illumina-interop:1.9.0`; confirm the app names
-  exist there (`interop_` prefix inferred) and inspect the output (gnuplot
-  script with embedded TSV-compatible data, on stdout).
-- [ ] Find the Median Q-Score source (`interop_plot_by_cycle`? metric option
-  unverified).
-- [ ] Settle the version mismatch: `imaging_table.csv.gz` headers say
-  `v3.0.35-src`, but the production cwl-ica tool is `1.9.0`.
-- [ ] Add the app calls to `generate_interop_files.sh` in `umccr/cwl-ica`
-  (`tools/illumina-interop/1.9.0/illumina-interop__1.9.0.cwl`); the script
-  runs `set -euo pipefail`, so decide whether plot failures should fail the
-  step.
-- [ ] Add parser + schema tables to `Interop`, + fixtures. CLI route preferred
-  (fits the existing tool) at the cost of stripping gnuplot lines; fallback
-  is a `py_interop_plot` step writing CSV (see `MultiQC_SAV` `sav.py`, whose
-  histogram loop keeps only the last series, so don't copy it as is).
 
 ## `replay.json` provenance (`DragenMap`)
 

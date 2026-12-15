@@ -69,7 +69,7 @@ written to Parquet, PostgreSQL, TSV, CSV or RDS (plus a `metadata.parquet` per
 run). Built on [nemo].
 
 Pipelines: DNA tumor-normal, DNA germline, RNA tumor-only, TSO500 ctDNA, plus
-BCLConvert demultiplexing and Illumina InterOp run QC.
+BCLConvert demultiplexing.
 
 [DRAGEN]: <https://www.illumina.com/products/by-type/informatics-products/dragen-secondary-analysis.html> "Illumina DRAGEN"
 [nemo]: <https://github.com/tidywf/nemo> "nemo"

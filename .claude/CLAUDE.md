@@ -11,17 +11,16 @@ conventions.
 Several analysis pipelines are in scope: DNA tumor-normal (somatic), DNA
 germline-only, RNA tumor-only, and ctTSO500 (`cttso`, the DRAGEN TSO500 ctDNA
 app layer --- see `DragenTso`); plus the run-level **BCLConvert** demultiplexing
-outputs (`Reports/` --- see `DragenBcl`) and **Illumina InterOp** run-QC
-summaries (see `Interop` --- not a DRAGEN output, but housed here for
-convenience).
+outputs (`Reports/` --- see `DragenBcl`). Illumina InterOp run QC used to live
+here as `Interop`; it moved to tidygpg (`--workflow interop`) since it isn't a
+DRAGEN output.
 
 ## Architecture
 
 `DragenTool` (`R/DragenTool.R`, R6, `inherit = Tool`) is an intermediate base
 carrying the DRAGEN-shared logic. **All DRAGEN domain tools inherit
-`DragenTool`**, not `nemo::Tool` directly. `Interop` (below) is the one
-exception --- it isn't a DRAGEN output, so it inherits `Tool` directly instead.
-Each tool has its own `inst/config/tools/<tool>/schema.yaml`.
+`DragenTool`**, not `nemo::Tool` directly. Each tool has its own
+`inst/config/tools/<tool>/schema.yaml`.
 
 | Tool        | Source                                                                                                                                                                                                      | Output tables                                                                                                                                                                                                    |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,7 +31,6 @@ Each tool has its own `inst/config/tools/<tool>/schema.yaml`.
 | `DragenRna` | `*.fusion_metrics.csv`, `*.quant_metrics.csv`                                                                                                                                                               | `fusion`, `quant`                                                                                                                                                                                                |
 | `DragenTso` | cttso app-layer: `*_CombinedVariantOutput.tsv`, `*_Fusions.csv`, `*.{exon,gene}_cov_report.tsv`, `*_SampleAnalysisResults.json`                                                                             | `smallvariants`, `fusions`, `exoncov`, `genecov`, + SAR fan-out (file `sar`) → `sarmain`, `sar{qc,qcthr,snv,cnv,swds,sw}`                                                                                        |
 | `DragenBcl` | BCLConvert `Reports/`: `Adapter[_Cycle]_Metrics.csv`, `Demultiplex[_Tile]_Stats.csv`, `Index_Hopping_Counts.csv`, `Quality[_Tile]_Metrics.csv`, `Top_Unknown_Barcodes.csv`, `fastq_list.csv`, `RunInfo.xml` | `adaptercyclemetrics`, `adaptermetrics`, `demultiplexstats`, `demultiplextilestats`, `indexhoppingcounts`, `qualitymetrics`, `qualitytilemetrics`, `topunknownbarcodes`, `fastqlist`, `runinfo` (XML via `xml2`) |
-| `Interop`   | Illumina InterOp run-QC (NOT a DRAGEN output --- see below): `<run>_summary.csv`, `<run>-index_summary.csv`, `imaging_table.csv[.gz]`                                                                       | `summarymain`/`summaryreadlane`, `indexsummarymain`/`indexsummarydetail`, `imagingtable`                                                                                                                         |
 
 Output name = `<prefix>_<tool>_<table>`, or `<prefix>_<tool>_<output>` for a
 fan-out file (the `a/b` pairs above are a file's `outputs:`; its file table is
@@ -44,16 +42,8 @@ for coverage).
   several `Reports/` dirs disambiguates as `_2`/`_3`, which a nemo `Tool$run()`
   accommodation appends with no leading `_`; run id lands in `input_id`,
   traceable via `metadata_dragenbcl`).
-- **`Interop` is Illumina run-QC, not a DRAGEN tool** --- `InterOp/*.bin` is
-  decoded upstream by the `interop` toolchain; tidydragen only parses its CSV
-  output. Inherits `Tool` directly (its two fan-outs, `summary` and
-  `indexsummary`, are plain `outputs:`). The summary files carry the run id in
-  the filename; `imaging_table.csv[.gz]` doesn't, so `refine_files()` blanks its
-  `prefix` (run-scoped, like `DragenBcl`) → `interop_imagingtable`. Registered
-  in `DRAGEN_TOOLS` anyway since it's typically co-located with
-  BCLConvert/DRAGEN outputs.
 
-The `Dragen` `Workflow` (`R/Dragen.R`, exported `DRAGEN_TOOLS`) registers all 8
+The `Dragen` `Workflow` (`R/Dragen.R`, exported `DRAGEN_TOOLS`) registers all 7
 tools and tolerates absent files (each missing tool → 0 tables). Current status,
 decisions, and phase log live in **`.claude/dev-plan.md`** --- read it first on
 resume.
@@ -87,19 +77,17 @@ column to its schema `type`).
   below.
 - **File table names:** `umi`, `gc`, `replay` (dragenmap), `fastqc` (dragenfqc),
   `covmetrics`, `reportbed` (dragencov), `ploidy` (dragenvar), `sar`
-  (dragentso), `summary`, `indexsummary` (interop). Output names are the old
-  `<stem>main` + siblings (`umimain`, `metricsmain`, ...). Not `metrics` for
-  dragencov: a public `tidy_metrics()` would clash with `DragenTool`'s private
-  one.
+  (dragentso). Output names are the old `<stem>main` + siblings (`umimain`,
+  `metricsmain`, ...). Not `metrics` for dragencov: a public `tidy_metrics()`
+  would clash with `DragenTool`'s private one.
 - **`dragen-metrics` outputs use `shape: 'subset'`:** `tidy_metrics()` emits
   only the metrics present (file order) plus a `<metric>_pct` twin where the
   file has a pct, so the declared columns are a superset. Twins seen in the
   fixtures are declared; a new one errors (undeclared column), in keeping with
   `on_unmapped`. JSON pivots (`sarqc`, `sarsnv`, `sarcnv`) are `subset` too.
-- **File tables without `columns:`:** `fastqc`, `reportbed`, `replay`, `sar`,
-  `summary`, `indexsummary` are read by their own `parse_*()` (JSON,
-  multi-section, configurable columns), so they omit `columns:`; only their
-  outputs carry columns.
+- **File tables without `columns:`:** `fastqc`, `reportbed`, `replay`, `sar` are
+  read by their own `parse_*()` (JSON, multi-section, configurable columns), so
+  they omit `columns:`; only their outputs carry columns.
 - **Output `raw:`** is kept only where `tidy_metrics(x, "<output>")` maps metric
   names through `get_col_map()` (`metricsbins`, `metricscumu`, `ploidyratio`);
   other outputs have tidy-only columns.
